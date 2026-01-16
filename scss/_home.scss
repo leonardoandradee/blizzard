@@ -1,0 +1,842 @@
+.s-hero {
+  position: relative;
+  .slide-principal {
+    width: 100%;
+    height: 73.6rem;
+    .swiper-wrapper {
+      .swiper-slide {
+        background-size: cover !important;
+        padding-top: 20.7rem;
+        &.slide-01 {
+          background: url("../img/banner-slide-01.jpg") no-repeat center center;
+        }
+        &.slide-02 {
+          background: url("../img/banner-slide-02.jpg") no-repeat center center;
+        }
+        &.slide-03 {
+          background: url("../img/banner-slide-03.jpg") no-repeat center center;
+        }
+        .container {
+          display: flex;
+          align-items: flex-start;
+          justify-content: space-between;
+          .left {
+            margin-left: 19.5rem;
+            width: 100%;
+            max-width: 60rem;
+            h2 {
+              font-weight: 700;
+              font-size: 6.4rem;
+              line-height: 110.2%;
+              color: $white;
+              margin-bottom: 1.6rem;
+            }
+            p {
+              font-weight: 400;
+              font-size: 1.8rem;
+              line-height: 2.7rem;
+              letter-spacing: -0.005em;
+              color: $white;
+              margin-bottom: 3.2rem;
+            }
+            .btn {
+              padding: 0 2.4rem;
+              line-height: 4.8rem;
+              img {
+                margin-right: 2rem;
+              }
+            }
+          }
+          .right {
+            width: 100%;
+            max-width: 29.2rem;
+            margin-top: -3.4rem;
+            margin-right: -1.2rem;
+            .logo {
+              width: 100%;
+              max-width: 28rem;
+              height: 18rem;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              margin-bottom: 8.8rem;
+            }
+            .video {
+              width: 100%;
+              max-width: 28rem;
+              span {
+                display: block;
+                text-align: right;
+                font-weight: 600;
+                font-size: 1.3rem;
+                line-height: 2rem;
+                text-transform: uppercase;
+                color: $white;
+                margin-bottom: 1.6rem;
+              }
+              .btn-video {
+                position: relative;
+                width: 100%;
+                height: 15.8rem;
+                border-radius: 0.4rem;
+                overflow: hidden;
+                border: none;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                .thumb {
+                  position: absolute;
+                  top: 0;
+                  left: 0;
+                  width: 100%;
+                  height: 100%;
+                  object-fit: cover;
+                  transition: opacity 0.3s ease-in-out;
+                  &:hover {
+                    &.default {
+                      opacity: 0;
+                    }
+                    &.hover {
+                      opacity: 1;
+                    }
+                  }
+                  &.default {
+                    opacity: 1;
+                  }
+                  &.hover {
+                    opacity: 0;
+                  }
+                }
+                .icon {
+                  position: relative;
+                  z-index: 1;
+                  width: 5rem;
+                  height: 5rem;
+                  border-radius: 50%;
+                  background: linear-gradient(
+                    136.72deg,
+                    rgba(7, 7, 10, 0.86) 19.22%,
+                    rgba(15, 16, 22, 0.5) 76.59%
+                  );
+                  backdrop-filter: blur(0.5px);
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  .slide-logos {
+    position: absolute;
+    top: 24rem;
+    z-index: 2;
+    height: 32rem;
+    .swiper-wrapper {
+      .swiper-slide {
+        width: 4.8rem;
+        height: 4.8rem;
+        cursor: pointer;
+        opacity: 0.4;
+        filter: grayscale(100%);
+        &.disabled {
+          pointer-events: none;
+        }
+        &-thumb-active {
+          opacity: 1;
+          filter: grayscale(0);
+        }
+      }
+    }
+  }
+  .swiper-progress-bar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    display: block;
+    z-index: 3;
+    .slide-progress-bar {
+      display: block;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: auto;
+      height: 0.3rem;
+      opacity: 0;
+      &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        background-color: $primary-default;
+        height: 100%;
+        width: 0;
+        transition: width 0.1s linear;
+      }
+    }
+    &.active {
+      .slide-progress-bar {
+        opacity: 1;
+      }
+    }
+    &.animate {
+      .slide-progress-bar {
+        &::after {
+          width: 100%;
+          transition: width 5s linear;
+        }
+      }
+    }
+  }
+  @media (max-width: 991px) {
+    .slide-principal {
+      .swiper-wrapper {
+        .swiper-slide {
+          &.slide-02 {
+            .container {
+              .left {
+                h2 {
+                  max-width: 50rem;
+                }
+              }
+            }
+          }
+          .container {
+            .left {
+              margin-left: 0;
+              h2 {
+                font-size: 6.4rem;
+              }
+            }
+            .right {
+              position: absolute;
+              margin-right: 0;
+              right: 0;
+              .logo {
+                margin-top: -7rem;
+                margin-bottom: 20rem;
+              }
+            }
+          }
+        }
+      }
+    }
+    .slide-logos {
+      left: 1.5rem;
+      top: initial;
+      bottom: 10.5rem;
+      height: 4.8rem;
+    }
+  }
+  @media (max-width: 560px) {
+    .slide-principal {
+      height: 62rem;
+      .swiper-wrapper {
+        .swiper-slide {
+          padding-top: 15rem;
+          &.slide-01 {
+            background-position-x: 37%;
+          }
+          &.slide-02 {
+            background-position-x: 70%;
+            .container {
+              .left {
+                h2 {
+                  max-width: 28rem;
+                }
+                p {
+                  max-width: 25rem;
+                }
+              }
+            }
+          }
+          &.slide-03 {
+            background-position-x: 65%;
+            .container {
+              .left {
+                p {
+                  max-width: 27rem;
+                }
+              }
+            }
+          }
+          .container {
+            .left {
+              h2 {
+                font-size: 4rem;
+                max-width: 28.4rem;
+              }
+              p {
+                max-width: 28rem;
+              }
+            }
+            .right {
+              display: none;
+            }
+          }
+        }
+      }
+    }
+    .container {
+      .slide-logos {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        bottom: 2rem;
+        height: 7rem;
+      }
+    }
+  }
+}
+
+.s-games {
+  padding-top: 8.8rem;
+  padding-bottom: 11rem;
+  .container {
+    .top {
+      margin-bottom: 8.8rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      .left {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        width: 100%;
+        max-width: 40rem;
+        span {
+          display: block;
+          font-weight: 600;
+          font-size: 1.5rem;
+          line-height: 2.2rem;
+          color: $neutral-800;
+          margin-top: 0.8rem;
+        }
+        h2 {
+          width: 100%;
+          max-width: 17.5rem;
+          font-weight: 700;
+          font-size: 3.2rem;
+          line-height: 110.2%;
+          color: $white;
+        }
+      }
+      .right {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        max-width: 62rem;
+        .js-nav-games {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          width: 100%;
+          max-width: 16rem;
+          li {
+            a {
+              img {
+                opacity: 0.5;
+                transition: opacity 0.3s;
+              }
+              &.active {
+                img {
+                  opacity: 1;
+                }
+              }
+            }
+          }
+        }
+        .btn-all-games {
+          display: flex;
+          align-items: center;
+          font-weight: 600;
+          font-size: 1.6rem;
+          line-height: 2.4rem;
+          color: $primary-default;
+          transition: color 0.3s;
+          &:hover {
+            color: $primary-light;
+          }
+          img {
+            margin-right: 1.6rem;
+          }
+        }
+      }
+    }
+    .tab-games-content {
+      .tab-pane-games {
+        display: none;
+        &.active {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          grid-gap: 4.8rem 6.4rem;
+          animation: fadeUp 0.4s forwards;
+        }
+        .card-all-games {
+          width: 100%;
+          max-width: 28rem;
+          height: 36rem;
+          border-radius: 0.8rem;
+          border: 0.15rem solid $neutral-300;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-direction: column;
+          span {
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.6rem;
+            line-height: 2.6rem;
+            color: $white;
+            margin-top: 3.6rem;
+            img {
+              margin-right: 1.6rem;
+            }
+          }
+        }
+      }
+    }
+  }
+  @media (max-width: 1200px) {
+    .container {
+      .tab-games-content {
+        .tab-pane-games {
+          .card-all-games {
+            height: 31.5rem;
+          }
+        }
+      }
+    }
+  }
+  @media (max-width: 991px) {
+    .container {
+      .top {
+        .left {
+          max-width: 30rem;
+          span {
+            display: none;
+          }
+        }
+      }
+      .tab-games-content {
+        .tab-pane-games {
+          &.active {
+            grid-template-columns: repeat(3, 1fr);
+            grid-gap: 4.8rem 4rem;
+          }
+          .card-all-games {
+            height: 30rem;
+          }
+        }
+      }
+    }
+  }
+  @media (max-width: 560px) {
+    padding-top: 5.6rem;
+    padding-bottom: 7rem;
+    .container {
+      .top {
+        margin-bottom: 5.6rem;
+        .left {
+          max-width: 19rem;
+          h2 {
+            font-weight: 700;
+            font-size: 2.8rem;
+            line-height: 110.2%;
+          }
+        }
+        .right {
+          justify-content: flex-end;
+          .js-nav-games {
+            display: none;
+          }
+          .btn-all-games {
+            font-weight: 600;
+            font-size: 1.4rem;
+            line-height: 2.1rem;
+            img {
+              margin-right: 1.6rem;
+            }
+          }
+        }
+      }
+      .tab-games-content {
+        .tab-pane-games {
+          &.active {
+            grid-template-columns: repeat(2, 1fr);
+            grid-gap: 2.4rem 1.6rem;
+          }
+          .card-all-games {
+            height: 22rem;
+            img {
+              max-width: 7rem;
+            }
+            span {
+              margin-top: 1.6rem;
+              font-size: 1.4rem;
+              line-height: 2.1rem;
+              img {
+                display: none;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.s-download {
+  width: 100%;
+  height: 85rem;
+  background: url("../img/bg-download.png") no-repeat center center;
+  overflow: hidden;
+  background-size: cover;
+  .container {
+    position: relative;
+    .left {
+      padding-top: 14rem;
+      width: 100%;
+      max-width: 30rem;
+      .logo {
+        margin-bottom: 3rem;
+      }
+      h2 {
+        font-weight: 700;
+        font-size: 3.2rem;
+        line-height: 110.2%;
+        color: $white;
+        margin-bottom: 3rem;
+      }
+      ul {
+        margin-bottom: 4rem;
+        li {
+          display: flex;
+          align-items: center;
+          &:not(:last-child) {
+            margin-bottom: 2.4rem;
+          }
+          .icon {
+            width: 1.8rem;
+            height: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.6rem;
+          }
+          p {
+            font-size: 1.8rem;
+            line-height: 178.2%;
+            color: $neutral-850;
+          }
+        }
+      }
+      .btn {
+        padding: 0 3.2rem;
+        line-height: 5.2rem;
+        font-weight: 600;
+        font-size: 1.6rem;
+        margin-bottom: 5rem;
+        img {
+          margin-right: 2rem;
+        }
+      }
+      .app {
+        display: flex;
+        align-items: center;
+        p {
+          font-weight: 600;
+          font-size: 1.4rem;
+          line-height: 2.1rem;
+          color: $neutral-900;
+          max-width: 19rem;
+          margin-left: 1.8rem;
+          a {
+            text-decoration: underline;
+            transition: color 0.3s;
+            &:hover {
+              color: $primary-light;
+            }
+          }
+        }
+      }
+    }
+    .right {
+      position: absolute;
+      top: 10rem;
+      right: -17rem;
+      width: 100%;
+      max-width: 106.6rem;
+      height: 61rem;
+      .img-lg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        animation: float 8s ease-in-out infinite;
+      }
+      .img-sm {
+        position: absolute;
+        right: 20rem;
+        bottom: -3rem;
+        animation: float 6s ease-in-out infinite;
+      }
+    }
+  }
+  @media (max-width: 991px) {
+    .container {
+      .left {
+        max-width: 30rem;
+        h2 {
+          font-size: 3.2rem;
+          margin-bottom: 3rem;
+        }
+      }
+      .right {
+        right: -34rem;
+        .img-sm {
+          right: 5rem;
+        }
+      }
+    }
+  }
+  @media (max-width: 560px) {
+    height: auto;
+    padding-bottom: 4.8rem;
+    .container {
+      .left {
+        padding-top: 6.4rem;
+        h2 {
+          font-size: 2.8rem;
+        }
+      }
+      .right {
+        margin-top: 4rem;
+        position: relative;
+        top: 0;
+        right: 0;
+        height: 28rem;
+        .img-sm {
+          right: 0;
+          bottom: 0;
+          max-width: 27rem;
+        }
+      }
+    }
+  }
+}
+
+.show-modal {
+  .modal {
+    opacity: 1;
+    pointer-events: all;
+    .box {
+      transform: translateY(0px);
+    }
+  }
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+  .box {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 70rem;
+    height: 60rem;
+    background: url("../img/bg-modal.png") no-repeat $neutral-100 top left;
+    border-radius: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(10rem);
+    transition: transform 0.3s;
+    .close {
+      position: absolute;
+      top: 2.4rem;
+      right: 2.4rem;
+      border: 0;
+    }
+    .logo {
+      margin-bottom: 4rem;
+      width: 17rem;
+    }
+    form {
+      width: 100%;
+      max-width: 43rem;
+      .form-group {
+        margin-bottom: 1.6rem;
+        &:last-child {
+          margin-bottom: 4rem;
+        }
+        &.group-02 {
+          margin-bottom: 2.4rem;
+        }
+        input[type="text"],
+        input[type="password"] {
+          width: 100%;
+          height: 4.8rem;
+          border-radius: 0.4rem;
+          border: none;
+          padding: 0 1.5rem;
+          font-weight: 500;
+          font-size: 1.5rem;
+          line-height: 2.2rem;
+          color: $neutral-700;
+          transition: all 0.2s;
+          &::placeholder {
+            opacity: 0.6;
+          }
+          &:focus {
+            border: 0.1rem solid $primary-default;
+            outline: 0;
+            color: $primary-dark;
+            padding: 0 1.6rem;
+          }
+        }
+        button {
+          width: 100%;
+          line-height: 5.2rem;
+          justify-content: center;
+        }
+      }
+    }
+    .others-conect {
+      margin-bottom: 3.6rem;
+      p {
+        text-align: center;
+        font-weight: 500;
+        font-size: 1.4rem;
+        line-height: 2.1rem;
+        color: $white;
+        margin-bottom: 1.6rem;
+      }
+      ul {
+        display: flex;
+        li {
+          &:not(:first-child) {
+            margin-left: 1.6rem;
+          }
+          button {
+            width: 4.8rem;
+            height: 4.8rem;
+            background-color: $white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.8rem;
+          }
+        }
+      }
+    }
+    .message-user {
+      p {
+        text-align: center;
+        font-weight: 500;
+        font-size: 1.6rem;
+        line-height: 2.4rem;
+        color: $white;
+        margin-bottom: 1.6rem;
+        a {
+          display: inline-block;
+        }
+      }
+      a {
+        text-align: center;
+        display: block;
+        font-weight: 500;
+        font-size: 1.6rem;
+        line-height: 2.4rem;
+        color: $primary-default;
+        text-decoration: underline;
+        transition: color 0.3s;
+        &:hover {
+          color: $primary-light;
+        }
+      }
+    }
+  }
+  @media (max-width: 560px) {
+    width: 100%;
+    .box {
+      width: 100%;
+      max-width: 36rem;
+      height: 48rem;
+      .logo {
+        width: 18rem;
+      }
+      form {
+        max-width: 28rem;
+        .form-group {
+          margin-bottom: 1.2rem;
+          &.group-02 {
+            margin-bottom: 1.6rem;
+          }
+          &:last-child {
+            margin-bottom: 1.6rem;
+          }
+          input[type="text"],
+          input[type="password"] {
+            height: 4rem;
+          }
+        }
+        button {
+          height: 4.8rem;
+        }
+      }
+      .others-conect {
+        margin-bottom: 1.6rem;
+        p {
+          font-size: 1.2rem;
+        }
+      }
+      .message-user {
+        p {
+          font-size: 1.4rem;
+          margin-bottom: 0.4rem;
+        }
+        a {
+          font-size: 1.4rem;
+        }
+      }
+    }
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
